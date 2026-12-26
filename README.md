@@ -196,7 +196,6 @@ Computer_club/
 ├── app.py
 ├── config.py
 ├── requirements.txt
-├── .env
 ├── .gitignore
 │
 ├── database/
@@ -208,8 +207,10 @@ Computer_club/
 │   ├── index.html
 │   ├── visitors.html
 │   ├── computers.html
+│   ├── edit_computer.html
 │   ├── sessions.html
 │   ├── tariffs.html
+│   ├── edit_tariff.html
 │   ├── employees.html
 │   └── statistics.html
 │
