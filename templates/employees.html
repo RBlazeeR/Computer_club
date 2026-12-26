@@ -1,0 +1,162 @@
+
+{% extends "base.html" %}
+
+{% block title %}Сотрудники — Computer Club{% endblock %}
+{% block heading %}Сотрудники{% endblock %}
+
+{% block content %}
+
+{% with messages = get_flashed_messages(with_categories=true) %}
+    {% for category, message in messages %}
+        <div class="alert {{ category }}">{{ message }}</div>
+    {% endfor %}
+{% endwith %}
+
+<div class="form-card">
+    <h3>Добавить сотрудника</h3>
+
+    <form action="{{ url_for('add_employee') }}" method="POST">
+        <div class="form-grid">
+            <div class="form-group">
+                <label>ФИО сотрудника *</label>
+                <input type="text" name="full_name" required
+                       placeholder="Иванов Иван Иванович">
+            </div>
+
+            <div class="form-group">
+                <label>Телефон</label>
+                <input type="tel" name="phone"
+                       placeholder="+79990000000">
+            </div>
+
+            <div class="form-group">
+                <label>Дата трудоустройства *</label>
+                <input type="date" name="employment_date" required>
+            </div>
+
+            <div class="form-group">
+                <label>Должность *</label>
+                <select name="position_id" required>
+                    <option value="">Выберите должность</option>
+                    {% for position in positions %}
+                    <option value="{{ position.position_id }}">
+                        {{ position.position_name }}
+                    </option>
+                    {% endfor %}
+                </select>
+            </div>
+        </div>
+
+        <button type="submit" class="submit-button">
+            Добавить сотрудника
+        </button>
+    </form>
+</div>
+
+<div class="page-description">
+    <h2>Список сотрудников</h2>
+    <p>Информация о работниках компьютерного клуба и занимаемых должностях.</p>
+</div>
+
+<div class="form-card">
+    <h3>Поиск и фильтрация сотрудников</h3>
+
+    <form action="{{ url_for('employees') }}" method="GET">
+        <div class="form-grid">
+            <div class="form-group">
+                <label>ФИО сотрудника</label>
+                <input type="text" name="q"
+                       value="{{ search_query }}"
+                       placeholder="Введите ФИО">
+            </div>
+
+            <div class="form-group">
+                <label>Категория сотрудников</label>
+                <select name="status">
+                    <option value="active" {% if selected_status == 'active' %}selected{% endif %}>
+                        Действующие
+                    </option>
+                    <option value="archived" {% if selected_status == 'archived' %}selected{% endif %}>
+                        Архивные
+                    </option>
+                    <option value="all" {% if selected_status == 'all' %}selected{% endif %}>
+                        Все сотрудники
+                    </option>
+                </select>
+            </div>
+        </div>
+
+        <button type="submit" class="submit-button">
+            Применить
+        </button>
+
+        <a href="{{ url_for('employees') }}" class="action-button">
+            Сбросить
+        </a>
+    </form>
+</div>
+
+<div class="table-card">
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>ФИО сотрудника</th>
+                <th>Должность</th>
+                <th>Телефон</th>
+                <th>Дата трудоустройства</th>
+                <th>Статус</th>
+                <th>Управление</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            {% for employee in employees %}
+            <tr>
+                <td>{{ employee.employee_id }}</td>
+                <td>{{ employee.full_name }}</td>
+                <td>{{ employee.position_name or "Не указана" }}</td>
+                <td>{{ employee.phone or "Не указан" }}</td>
+                <td>
+                    {% if employee.employment_date %}
+                        {{ employee.employment_date.strftime('%d.%m.%Y') }}
+                    {% else %}
+                        —
+                    {% endif %}
+                </td>
+                <td>
+                    {% if employee.is_active %}
+                        <span class="status active">Действующий</span>
+                    {% else %}
+                        <span class="status blocked">В архиве</span>
+                    {% endif %}
+                </td>
+                <td>
+                    {% if employee.is_active %}
+                    <form action="{{ url_for('archive_employee', employee_id=employee.employee_id) }}"
+                          method="POST"
+                          onsubmit="return confirm('Переместить сотрудника в архив? История его сеансов сохранится.');">
+                        <button type="submit" class="action-button danger">
+                            Удалить
+                        </button>
+                    </form>
+                    {% else %}
+                    <form action="{{ url_for('restore_employee', employee_id=employee.employee_id) }}"
+                          method="POST">
+                        <button type="submit" class="action-button">
+                            Восстановить
+                        </button>
+                    </form>
+                    {% endif %}
+                </td>
+            </tr>
+            {% else %}
+            <tr>
+                <td colspan="7">Сотрудники не найдены.</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+{% endblock %}

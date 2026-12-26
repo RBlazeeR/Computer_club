@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Computer Club{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <aside class="sidebar">
+        <div class="logo">
+            <span class="logo-icon">PC</span>
+            <div>
+                <h2>Computer Club</h2>
+                <small>Панель управления</small>
+            </div>
+        </div>
+
+        <nav>
+            <a href="{{ url_for('index') }}">Главная</a>
+            <a href="{{ url_for('visitors') }}">Посетители</a>
+            <a href="{{ url_for('computers') }}">Компьютеры</a>
+            <a href="{{ url_for('sessions') }}">Сеансы</a>
+            <a href="{{ url_for('employees') }}">Сотрудники</a>
+            <a href="{{ url_for('tariffs') }}">Тарифы</a>
+            <a href="{{ url_for('statistics') }}">Статистика</a>
+        </nav>
+
+        <div class="sidebar-footer">
+            Система учёта компьютерного клуба
+        </div>
+    </aside>
+
+    <main class="main-content">
+        <header class="topbar">
+            <div>
+                <h1>{% block heading %}Панель управления{% endblock %}</h1>
+                <p>Автоматизация деятельности компьютерного клуба</p>
+            </div>
+            <div class="admin-label">Администратор</div>
+        </header>
+
+        <section class="content">
+            {% with messages = get_flashed_messages(with_categories=true) %}
+                {% if messages %}
+                    {% for category, message in messages %}
+                        <div class="flash-message {{ category }}">
+                            {{ message }}
+                        </div>
+                    {% endfor %}
+                {% endif %}
+            {% endwith %}
+
+            {% block content %}{% endblock %}
+        </section>
+    </main>
+
+</body>
+</html>

@@ -1,0 +1,53 @@
+
+{% extends "base.html" %}
+
+{% block title %}Главная — Computer Club{% endblock %}
+{% block heading %}Главная панель{% endblock %}
+
+{% block content %}
+
+<div class="welcome">
+    <h2>Добро пожаловать!</h2>
+    <p>Здесь представлена основная информация о работе компьютерного клуба.</p>
+</div>
+
+<div class="stats-grid">
+
+    <div class="stat-card">
+        <div class="stat-icon">👥</div>
+        <p>Всего посетителей</p>
+        <h2>{{ visitors_count }}</h2>
+    </div>
+
+    <div class="stat-card">
+        <div class="stat-icon">🖥️</div>
+        <p>Компьютеров</p>
+        <h2>{{ computers_count }}</h2>
+    </div>
+
+    <div class="stat-card">
+        <div class="stat-icon">⏱️</div>
+        <p>Активных сеансов</p>
+        <h2>{{ active_sessions }}</h2>
+    </div>
+
+    <div class="stat-card">
+        <div class="stat-icon">💰</div>
+        <p>Общая выручка</p>
+        <h2>{{ "%.2f"|format(revenue) }} ₽</h2>
+    </div>
+
+</div>
+
+<div class="info-card">
+    <h3>Основные возможности системы</h3>
+    <ul>
+        <li>Учёт посетителей и их аккаунтов.</li>
+        <li>Контроль технического состояния компьютеров.</li>
+        <li>Регистрация и отслеживание сеансов.</li>
+        <li>Хранение информации о тарифах.</li>
+        <li>Расчёт стоимости и учёт выручки.</li>
+    </ul>
+</div>
+
+{% endblock %}

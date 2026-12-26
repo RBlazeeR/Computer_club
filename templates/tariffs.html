@@ -1,0 +1,122 @@
+{% extends "base.html" %}
+
+{% block title %}Тарифы — Computer Club{% endblock %}
+{% block heading %}Тарифы{% endblock %}
+
+{% block content %}
+
+<div class="page-description">
+    <h2>Управление тарифами</h2>
+    <p>Создание тарифных планов и управление стоимостью посещения компьютерного клуба.</p>
+</div>
+
+<div class="form-card tariff-form">
+    <h3>Добавить тариф</h3>
+
+    <form method="POST" action="{{ url_for('add_tariff') }}">
+
+        <div class="form-group">
+            <label>Название тарифа</label>
+            <input
+                type="text"
+                name="tariff_name"
+                placeholder="Например, Стандарт"
+                required
+            >
+        </div>
+
+        <div class="form-group">
+            <label>Стоимость за час (руб.)</label>
+            <input
+                type="number"
+                name="price_per_hour"
+                min="0.01"
+                step="0.01"
+                placeholder="100.00"
+                required
+            >
+        </div>
+
+        <div class="form-group">
+            <label>Описание</label>
+            <textarea
+                name="description"
+                placeholder="Описание тарифа"
+            ></textarea>
+        </div>
+
+        <button type="submit" class="submit-button">
+            Добавить тариф
+        </button>
+
+    </form>
+</div>
+
+<div class="tariff-table">
+    <h2>Список тарифов</h2>
+
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Название</th>
+                <th>Цена за час</th>
+                <th>Описание</th>
+                <th>Статус</th>
+                <th>Действия</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            {% for tariff in tariffs %}
+            <tr>
+                <td>{{ tariff.tariff_id }}</td>
+                <td>{{ tariff.tariff_name }}</td>
+                <td class="tariff-price">
+                    {{ tariff.price_per_hour }} ₽
+                </td>
+                <td>{{ tariff.description or "—" }}</td>
+                <td>
+                    {% if tariff.is_active %}
+                        <span class="tariff-status active">Активен</span>
+                    {% else %}
+                        <span class="tariff-status inactive">Неактивен</span>
+                    {% endif %}
+                </td>
+                <td>
+    <div class="tariff-actions">
+
+        <a href="{{ url_for('edit_tariff', tariff_id=tariff.tariff_id) }}"
+           class="action-button">
+            Редактировать
+        </a>
+
+        <form method="POST"
+              action="{{ url_for('toggle_tariff', tariff_id=tariff.tariff_id) }}"
+              onsubmit="return confirm('Изменить статус этого тарифа?');">
+
+            {% if tariff.is_active %}
+                <button type="submit" class="action-button secondary">
+                    Деактивировать
+                </button>
+            {% else %}
+                <button type="submit" class="action-button success">
+                    Активировать
+                </button>
+            {% endif %}
+
+        </form>
+
+    </div>
+</td>
+            </tr>
+            {% else %}
+            <tr>
+                <td colspan="5">Тарифы отсутствуют</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+{% endblock %}

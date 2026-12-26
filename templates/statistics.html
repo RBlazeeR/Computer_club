@@ -1,0 +1,121 @@
+
+{% extends "base.html" %}
+
+{% block title %}Статистика — Computer Club{% endblock %}
+{% block heading %}Статистика клуба{% endblock %}
+
+{% block content %}
+
+<div class="stats-grid">
+
+    <div class="stat-card">
+        <h3>Общая выручка</h3>
+        <div class="stat-value">
+            {{ "%.2f"|format(total_revenue) }} ₽
+        </div>
+        <p>За всё время</p>
+    </div>
+
+    <div class="stat-card">
+        <h3>Выручка за сегодня</h3>
+        <div class="stat-value">
+            {{ "%.2f"|format(today_revenue) }} ₽
+        </div>
+        <p>За текущий день</p>
+    </div>
+
+    <div class="stat-card">
+        <h3>Завершённые сеансы</h3>
+        <div class="stat-value">
+            {{ completed_sessions }}
+        </div>
+        <p>За всё время</p>
+    </div>
+
+    <div class="stat-card">
+        <h3>Средняя стоимость</h3>
+        <div class="stat-value">
+            {{ "%.2f"|format(average_cost) }} ₽
+        </div>
+        <p>За один завершённый сеанс</p>
+    </div>
+
+</div>
+
+<div class="card">
+    <h2>Популярность тарифов</h2>
+    <p>Количество завершённых сеансов и полученная выручка по каждому тарифу.</p>
+
+    <div class="table-container">
+        <table>
+            <thead>
+                <tr>
+                    <th>Тариф</th>
+                    <th>Количество сеансов</th>
+                    <th>Выручка</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for tariff in tariff_stats %}
+                <tr>
+                    <td>{{ tariff.tariff_name }}</td>
+                    <td>{{ tariff.sessions_count }}</td>
+                    <td>{{ "%.2f"|format(tariff.revenue) }} ₽</td>
+                </tr>
+                {% else %}
+                <tr>
+                    <td colspan="3">Данные отсутствуют.</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<div class="card">
+    <h2>Загрузка компьютеров</h2>
+    <p>Количество сеансов и суммарное время использования компьютеров за текущий день.</p>
+
+    <div class="table-container">
+        <table>
+            <thead>
+                <tr>
+                    <th>Компьютер</th>
+                    <th>Техническое состояние</th>
+                    <th>Количество сеансов</th>
+                    <th>Время использования</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for computer in computer_stats %}
+                <tr>
+                    <td>{{ computer.computer_name }}</td>
+
+                    <td>
+                        {% if computer.status == 'working' %}
+                            Работает
+                        {% elif computer.status == 'maintenance' %}
+                            На обслуживании
+                        {% elif computer.status == 'faulty' %}
+                            Неисправен
+                        {% else %}
+                            {{ computer.status }}
+                        {% endif %}
+                    </td>
+
+                    <td>{{ computer.sessions_count }}</td>
+                    <td>{{ "%.2f"|format(computer.usage_hours) }} ч.</td>
+                </tr>
+                {% else %}
+                <tr>
+                    <td colspan="4">Компьютеры не найдены.</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+
+{% endblock %}

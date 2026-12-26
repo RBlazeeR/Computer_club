@@ -1,0 +1,98 @@
+{% extends "base.html" %}
+
+{% block title %}Редактирование компьютера — Computer Club{% endblock %}
+{% block heading %}Редактирование компьютера{% endblock %}
+
+{% block content %}
+
+<div class="page-description">
+    <h2>Изменение данных компьютера</h2>
+    <p>Компьютер ID: {{ computer.computer_id }}</p>
+</div>
+
+<div class="form-card">
+    <form
+        action="{{ url_for('edit_computer', computer_id=computer.computer_id) }}"
+        method="POST"
+    >
+        <div class="form-grid">
+
+            <div class="form-group">
+                <label>Инвентарный номер</label>
+                <input
+                    type="text"
+                    name="inventory_number"
+                    value="{{ computer.inventory_number }}"
+                    required
+                >
+            </div>
+
+            <div class="form-group">
+                <label>Название компьютера</label>
+                <input
+                    type="text"
+                    name="computer_name"
+                    value="{{ computer.computer_name }}"
+                    required
+                >
+            </div>
+
+            <div class="form-group">
+                <label>Процессор</label>
+                <input
+                    type="text"
+                    name="processor"
+                    value="{{ computer.processor }}"
+                    required
+                >
+            </div>
+
+            <div class="form-group">
+                <label>Видеокарта</label>
+                <input
+                    type="text"
+                    name="video_card"
+                    value="{{ computer.video_card }}"
+                    required
+                >
+            </div>
+
+            <div class="form-group">
+                <label>Оперативная память (ГБ)</label>
+                <input
+                    type="number"
+                    name="ram"
+                    min="1"
+                    value="{{ computer.ram }}"
+                    required
+                >
+            </div>
+
+            <div class="form-group">
+                <label>Техническое состояние</label>
+                <select name="status" required>
+                    <option value="working" {% if computer.status == 'working' %}selected{% endif %}>
+                        Исправен
+                    </option>
+                    <option value="maintenance" {% if computer.status == 'maintenance' %}selected{% endif %}>
+                        На обслуживании
+                    </option>
+                    <option value="faulty" {% if computer.status == 'faulty' %}selected{% endif %}>
+                        Неисправен
+                    </option>
+                </select>
+            </div>
+
+        </div>
+
+        <button type="submit" class="submit-button">
+            Сохранить изменения
+        </button>
+
+        <a href="{{ url_for('computers') }}" class="action-button">
+            Назад
+        </a>
+    </form>
+</div>
+
+{% endblock %}
