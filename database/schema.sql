@@ -34,7 +34,8 @@ CREATE TABLE employees (
     phone VARCHAR(20),
     employment_date DATE NOT NULL,
     position_id INTEGER NOT NULL
-        REFERENCES positions(position_id) ON DELETE RESTRICT
+        REFERENCES positions(position_id) ON DELETE RESTRICT,
+    is_active BOOLEAN NOT NULL DEFAULT TRUE
 );
 
 -- 5. Компьютеры клуба
