@@ -54,7 +54,7 @@ CREATE TABLE computers (
 CREATE TABLE tariffs (
     tariff_id INTEGER GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
     tariff_name VARCHAR(80) NOT NULL UNIQUE,
-    price_per_hour NUMERIC(10,2) NOT NULL CHECK (price_per_hour >= 0),
+    price_per_hour NUMERIC(10,2) NOT NULL CHECK (price_per_hour > 0),
     description TEXT,
     is_active BOOLEAN NOT NULL DEFAULT TRUE
 );
@@ -72,7 +72,7 @@ CREATE TABLE sessions (
         REFERENCES tariffs(tariff_id) ON DELETE RESTRICT,
     started_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
     ended_at TIMESTAMP,
-    price_per_hour NUMERIC(10,2) NOT NULL CHECK (price_per_hour >= 0),
+    price_per_hour NUMERIC(10,2) NOT NULL CHECK (price_per_hour > 0),
     total_cost NUMERIC(10,2) CHECK (total_cost >= 0),
     status VARCHAR(20) NOT NULL DEFAULT 'active'
         CHECK (status IN ('active', 'completed', 'cancelled')),
